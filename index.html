@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA AI</title>
+<style>
+:root{--bg:#080b16;--panel:#111629;--panel2:#171d33;--text:#eef2ff;--muted:#9ca8c7;--accent:#8b7cff;--accent2:#48c6ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#20234a 0,transparent 35%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{display:flex;min-height:100vh}.sidebar{width:260px;background:#0c1020;border-right:1px solid #252b46;padding:20px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:750;letter-spacing:.5px}.orb{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#8b7cff,#48c6ef);box-shadow:0 0 25px #7669ff66}
+.new{border:1px solid #343c60;background:#171d33;color:var(--text);padding:12px;border-radius:12px;cursor:pointer}.new:hover,.mode:hover{border-color:var(--accent)}
+.side-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.mode{border:1px solid transparent;background:transparent;color:var(--text);text-align:left;padding:11px;border-radius:10px;cursor:pointer}.mode.active{background:#202744;border-color:#353e68}.side-note{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.5}
+main{flex:1;display:flex;flex-direction:column;min-width:0}.top{padding:20px 26px;border-bottom:1px solid #252b46;display:flex;justify-content:space-between;align-items:center}.top small{color:var(--muted)}.status{color:#7fe0ba;font-size:13px}
+.content{width:min(900px,100%);margin:0 auto;padding:28px 22px;flex:1;display:flex;flex-direction:column}.welcome{text-align:center;padding:40px 10px 28px}.welcome .orb{width:66px;height:66px;margin:0 auto 18px;box-shadow:0 0 45px #7669ff55}.welcome h1{font-size:clamp(28px,5vw,42px);margin:5px 0}.welcome p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 24px}.card{border:1px solid #2b3354;background:linear-gradient(145deg,#171d33,#101526);padding:16px;border-radius:16px;cursor:pointer;text-align:left;color:var(--text)}.card:hover{transform:translateY(-2px);border-color:#8176ff}.card b{display:block;margin-bottom:7px}.card span{color:var(--muted);font-size:13px;line-height:1.45}.chat{display:flex;flex-direction:column;gap:14px;padding-bottom:16px}.msg{max-width:85%;padding:13px 16px;border-radius:16px;line-height:1.55;white-space:pre-wrap}.msg.user{align-self:flex-end;background:#39366d;border:1px solid #55519b}.msg.ai{align-self:flex-start;background:#151b2f;border:1px solid #2b3453}.msg.ai strong{color:#b9b2ff}.composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 20%);padding:16px 0 8px}.inputbox{display:flex;gap:10px;background:#141a2c;border:1px solid #333c60;border-radius:18px;padding:10px}.inputbox textarea{flex:1;resize:none;min-height:48px;max-height:150px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px}.send{background:linear-gradient(135deg,#8275ff,#46bde8);border:0;border-radius:12px;color:white;font-weight:700;padding:0 17px;cursor:pointer}.foot{text-align:center;color:#7783a3;font-size:11px;padding-top:8px}.emptyhint{color:var(--muted);font-size:13px;text-align:center;margin:0 0 14px}
+@media(max-width:700px){.sidebar{width:76px;padding:14px 9px;align-items:center}.brand span,.new span,.side-label,.mode span,.side-note{display:none}.new{width:48px;text-align:center}.mode{width:52px;text-align:center;padding:10px}.top{padding:15px}.content{padding:15px}.cards{grid-template-columns:1fr}.welcome{padding:25px 5px}.msg{max-width:94%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="orb"></div><span>NOVA AI</span></div>
+<button class="new" id="newChat">＋ <span>Nuevo chat</span></button>
+<div class="side-label">Modos</div>
+<button class="mode active" data-mode="conversacion">💬 <span>Conversación</span></button>
+<button class="mode" data-mode="estudio">📚 <span>Estudio</span></button>
+<button class="mode" data-mode="consejos">💡 <span>Consejos</span></button>
+<div class="side-note">NOVA • Tu asistente para aprender, pensar y conversar.<br><br>Esta versión funciona localmente. Para respuestas generadas por IA real, luego se puede conectar un modelo.</div>
+</aside>
+<main>
+<div class="top"><div><b id="modeTitle">Conversación</b><br><small>Tu asistente personal</small></div><div class="status">● Prototipo local</div></div>
+<section class="content">
+<div class="welcome" id="welcome">
+<div class="orb"></div><h1>Hola, soy NOVA.</h1><p>Estoy aquí para ayudarte a aprender, pensar y conversar.</p>
+</div>
+<div class="cards" id="cards">
+<button class="card" data-prompt="Explícame un tema escolar de forma sencilla y dame un ejemplo." data-mode="estudio"><b>📚 Aprender algo</b><span>Explicaciones sencillas y ejemplos</span></button>
+<button class="card" data-prompt="Quiero conversar un rato sobre un tema interesante." data-mode="conversacion"><b>💬 Conversar</b><span>Ideas, curiosidades y charla</span></button>
+<button class="card" data-prompt="Ayúdame a pensar con calma sobre una situación y dame consejos honestos." data-mode="consejos"><b>💡 Pedir un consejo</b><span>Reflexiona y considera opciones</span></button>
+</div>
+<div class="chat" id="chat"></div>
+<div class="composer"><div class="inputbox"><textarea id="input" placeholder="Escribe tu mensaje a NOVA..." rows="1"></textarea><button class="send" id="send">Enviar ➤</button></div><div class="foot">Prototipo gratuito • Las respuestas actuales son demostrativas, no de un modelo de IA conectado.</div></div>
+</section>
+</main>
+</div>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input'),welcome=document.getElementById('welcome'),cards=document.getElementById('cards'),modeTitle=document.getElementById('modeTitle');
+let mode='conversacion';
+const titles={conversacion:'Conversación',estudio:'Modo estudio',consejos:'Modo consejos'};
+function setMode(m){mode=m;modeTitle.textContent=titles[m];document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));input.placeholder=m==='estudio'?'¿Qué tema quieres aprender?':m==='consejos'?'Cuéntame qué situación quieres pensar...':'Escribe tu mensaje a NOVA...';}
+function addMessage(text,who){let el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);chat.scrollIntoView({behavior:'smooth',block:'end'});}
+function demoReply(text,m){
+ const t=text.toLowerCase();
+ if(m==='estudio'){
+  if(/ecuaci|cuadratic|matem/.test(t))return '¡Vamos paso a paso! Primero identifica qué te piden y qué datos tienes. Si me mandas el ejercicio escrito o en una foto, puedo ayudarte a entender el procedimiento.\\n\\nRecuerda: esta versión es una demostración; todavía no está conectada a un modelo de IA.';
+  return '¡Modo estudio activado! Para aprender un tema, podemos dividirlo en: 1) explicación sencilla, 2) ejemplo, 3) práctica y 4) repaso. Dime la materia y el tema.\\n\\nEsta respuesta es demostrativa; NOVA aún no está conectada a una IA real.';
+ }
+ if(m==='consejos')return 'Gracias por contármelo. Podemos analizarlo con calma: qué ocurrió, qué sientes, qué opciones tienes y qué podría pasar con cada una. No tienes que resolver todo de golpe.\\n\\nCuéntame un poco más para poder orientarte. (Esta es una respuesta demostrativa; aún no hay IA conectada.)';
+ if(/hola|buenas|hey/.test(t))return '¡Hola! Qué bueno que escribas. ¿Qué te gustaría hacer hoy: aprender algo, conversar o pensar en alguna situación?\\n\\nSoy un prototipo local y todavía no estoy conectada a una IA real.';
+ if(/triste|mal|problema|preocup/.test(t))return 'Lamento que estés pasando por algo difícil. Si quieres, podemos ordenar lo que pasó y pensar en un siguiente paso que te ayude. No tienes que contarlo todo de una vez.\\n\\nNota: soy una versión demostrativa, no una IA conectada.';
+ return 'Te leo. Podemos explorar ese tema juntos: dime qué parte te interesa más o qué te gustaría entender.\\n\\nEsta versión de NOVA usa respuestas de demostración. Para conversar con una IA real, tendremos que conectarla a un servicio/modelo gratuito que tenga límites de uso.';
+}
+function send(text=input.value.trim()){if(!text)return;welcome.style.display='none';cards.style.display='none';addMessage(text,'user');input.value='';setTimeout(()=>addMessage(demoReply(text,mode),'ai'),250);}
+document.getElementById('send').onclick=()=>send();
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);send(b.dataset.prompt);});
+document.getElementById('newChat').onclick=()=>{chat.innerHTML='';welcome.style.display='block';cards.style.display='grid';input.value='';setMode('conversacion');};
+</script>
+</body>
+</html>
